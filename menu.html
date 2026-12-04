@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Bot Commercial Calls</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #0f0f0f;
+    color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+  .card {
+    background: #1a1a2e;
+    border: 1px solid #333;
+    border-radius: 12px;
+    padding: 40px;
+    width: 420px;
+    box-shadow: 0 8px 32px rgba(0,0,0,.5);
+  }
+  h1 {
+    font-size: 22px;
+    margin-bottom: 8px;
+    color: #fff;
+  }
+  .subtitle {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 28px;
+  }
+  label {
+    display: block;
+    font-size: 13px;
+    color: #aaa;
+    margin-bottom: 6px;
+    margin-top: 16px;
+  }
+  input[type="text"], input[type="tel"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #333;
+    border-radius: 8px;
+    background: #0f0f0f;
+    color: #fff;
+    font-size: 15px;
+    outline: none;
+    transition: border-color .2s;
+  }
+  input:focus { border-color: #5b6abf; }
+  .error {
+    color: #ff4d4d;
+    font-size: 12px;
+    margin-top: 4px;
+    display: none;
+  }
+  .error.show { display: block; }
+  #startBtn {
+    margin-top: 28px;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #5b6abf, #3a7bd5);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity .2s;
+  }
+  #startBtn:hover { opacity: .9; }
+  #startBtn:disabled { opacity: .5; cursor: not-allowed; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Bot Commercial Calls</h1>
+  <p class="subtitle">Introduce los datos y pulsa Empezar</p>
+
+  <label for="phone">Numero de telefono (ej: +34 643 05 65 61 o 643056561)</label>
+  <input type="tel" id="phone" placeholder="+34 612 34 56 78" maxlength="20" autofocus>
+  <div class="error" id="phoneError">Numero invalido. Debe tener 9 digitos y empezar por 6 o 7.</div>
+
+  <label for="name">Nombre</label>
+  <input type="text" id="name" placeholder="Tu nombre">
+  <div class="error" id="nameError">Introduce un nombre.</div>
+
+  <button id="startBtn">Empezar</button>
+</div>
+
+<script>
+  const phoneInput = document.getElementById('phone');
+  const nameInput = document.getElementById('name');
+  const btn = document.getElementById('startBtn');
+  const phoneErr = document.getElementById('phoneError');
+  const nameErr = document.getElementById('nameError');
+
+  btn.addEventListener('click', () => {
+    let valid = true;
+    let phone = phoneInput.value.replace(/[\s\-\.\(\)]/g, '');
+    if (phone.startsWith('+34')) phone = phone.slice(3);
+    if (phone.startsWith('34') && phone.length === 11) phone = phone.slice(2);
+    const name = nameInput.value.trim();
+
+    if (!/^[67][0-9]{8}$/.test(phone)) {
+      phoneErr.classList.add('show');
+      valid = false;
+    } else {
+      phoneErr.classList.remove('show');
+      phoneInput.value = phone;
+    }
+
+    if (!name) {
+      nameErr.classList.add('show');
+      valid = false;
+    } else {
+      nameErr.classList.remove('show');
+    }
+
+    if (valid) {
+      btn.disabled = true;
+      btn.textContent = 'Ejecutando...';
+      window.__BOT_DATA__ = { phone, name };
+    }
+  });
+</script>
+</body>
+</html>
